@@ -1,0 +1,103 @@
+:root{
+  --cell-size:50px;
+  --board-gap:4px;
+}
+
+*{box-sizing:border-box}
+body{
+  font-family: Inter, Roboto, Arial, sans-serif;
+  background:#f5f3ee;
+  margin:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  color:#333;
+}
+h1{margin:0 0 12px 0}
+#game{display:flex;gap:18px;align-items:flex-start}
+
+/* board container */
+#board-wrap{position:relative; width: calc(var(--cell-size)*10 + 12px);}
+/* ensure board sits inside wrap */
+#board{
+  display:grid;
+  grid-template-columns: repeat(10, var(--cell-size));
+  grid-template-rows: repeat(10, var(--cell-size));
+  gap: 0;
+  background: #8b6b4b; /* frame */
+  padding: 6px;
+  border-radius:8px;
+  position:relative;
+}
+
+/* squares */
+.cell{
+  width: var(--cell-size);
+  height: var(--cell-size);
+  display:flex;
+  justify-content:flex-start;
+  align-items:flex-start;
+  padding:4px;
+  position:relative;
+  font-size:12px;
+  font-weight:600;
+  color:#111;
+  user-select:none;
+}
+
+/* skin-tone / brown pattern */
+.cell.light{ background: #f0d9b5; }    /* light */
+.cell.dark{  background: #b58863; color:#fff } /* dark */
+
+.cell .label{
+  font-size:12px;
+  opacity:0.9;
+}
+
+/* overlay svg sits on top for lines */
+#overlay{
+  position:absolute;
+  left:0;
+  top:0;
+  width: calc(var(--cell-size)*10 + 12px);
+  height: calc(var(--cell-size)*10 + 12px);
+  pointer-events:none;
+}
+
+/* token (pawn) styles */
+.token{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  position:absolute;
+  transform: translate(-50%,-50%);
+  z-index:60;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:11px;
+  font-weight:700;
+  box-shadow:0 2px 4px rgba(0,0,0,0.25);
+  transition: left 240ms linear, top 240ms linear; /* smooth step */
+}
+
+/* two tokens offset slightly so they don't overlap exactly */
+#p1{ background:#2b7be4; } /* blue you */
+#p2{ background:#e03b3b; } /* red bot */
+
+/* UI */
+#ui{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+#ui button{
+  padding:10px 14px;
+  font-size:16px;
+  border-radius:6px;
+  border:none;
+  background:#2b7be4;color:#fff;
+  cursor:pointer;
+  box-shadow:0 3px 0 rgba(0,0,0,0.12);
+}
+#ui button:disabled{opacity:0.5; cursor:not-allowed}
+#dice{font-size:16px; font-weight:700}
+#turn{font-size:15px}
+#status{font-size:14px;color:#155724;background:#d4edda;padding:6px;border-radius:6px;display:none}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Snake & Ladder vs Bot — Animated</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Snake & Ladder: You vs Bot (Animated)</h1>
+
+  <div id="game">
+    <div id="board-wrap">
+      <div id="board"></div>
+      <!-- SVG overlay for snakes/ladders lines -->
+      <svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg>
+      <!-- tokens will be appended into board-wrap -->
+    </div>
+
+    <div id="ui">
+      <button id="rollBtn">Roll Dice</button>
+      <div id="dice">Dice: -</div>
+      <div id="turn">Turn: You</div>
+      <div id="status"></div>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
